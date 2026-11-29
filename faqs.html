@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="styles.css?v=10" />
   <link rel="stylesheet" href="menu.css?v=7" />
   <link rel="stylesheet" href="collection-pages.css?v=2" />
-  <script src="navigation.js?v=7" defer></script>
+  <script src="navigation.js?v=9" defer></script>
   <link rel="stylesheet" href="mobile-refinement.css?v=4" />
   <link rel="stylesheet" href="faq-directory.css" />
   <link rel="stylesheet" href="mobile-editorial.css" media="(max-width: 768px)" />
@@ -44,7 +44,7 @@
   <div class="search-panel" id="searchPanel" role="dialog" aria-modal="true" aria-labelledby="searchTitle" aria-hidden="true" tabindex="-1" inert>
     <button id="searchClose" aria-label="Close search">CLOSE ×</button>
     <label id="searchTitle" for="siteSearch">WHAT ARE YOU LOOKING FOR?</label>
-    <div class="search-line"><input id="siteSearch" type="search" placeholder="Search collections, elements..." autocomplete="off" /></div>
+    <div class="search-shell"><svg class="search-field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><div class="search-line"><input id="siteSearch" type="search" placeholder="Search collections, elements..." autocomplete="off" /><button id="searchSubmit" type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button></div></div>
     <div id="searchResults" class="search-results" aria-live="polite"></div>
   </div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>

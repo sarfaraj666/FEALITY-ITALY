@@ -315,3 +315,83 @@
 }
 .home-page:has(.home-hero .hero-cta:not([href="kitchen.html"])) > .home-warranty-badge { display: none; }
 
+/* Compact five-step process strip between warranty and the home-about section. */
+.home-page .home-process {
+  padding: 18px clamp(20px, 5vw, 72px) 16px;
+  background: #f7f5f0;
+  color: #292723;
+  text-align: center;
+}
+.home-process-eyebrow {
+  margin: 0 0 12px;
+  color: #8a7465;
+  font: 500 10px/1.4 var(--font-ui);
+  letter-spacing: .24em;
+}
+.home-process-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.home-process-steps li {
+  position: relative;
+  min-width: 0;
+  padding: 0 12px;
+}
+.home-process-steps li:not(:last-child)::after {
+  position: absolute;
+  top: 12px;
+  left: calc(50% + 22px);
+  width: calc(100% - 44px);
+  height: 1px;
+  background: #c9beb4;
+  content: "";
+}
+.home-process-number {
+  display: block;
+  color: #9a806e;
+  font: 400 23px/1.1 var(--font-heading);
+}
+.home-process-steps h3 {
+  margin: 5px 0 5px;
+  color: #39332e;
+  font: 500 8px/1.35 var(--font-ui);
+  letter-spacing: .17em;
+}
+.home-process-steps p {
+  margin: 0;
+  color: #68635d;
+  font: 400 9px/1.4 var(--font-ui);
+}
+@media (max-width: 680px) {
+  .home-page .home-process { padding: 20px 0 16px; }
+  .home-process-eyebrow { margin-bottom: 9px; }
+  .home-process-steps {
+    display: flex;
+    gap: 0;
+    margin: 0;
+    padding: 0 max(18px, calc((100vw - min(78vw, 320px)) / 2));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(18px, calc((100vw - min(78vw, 320px)) / 2));
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #c9beb4 transparent;
+  }
+  .home-process-steps::-webkit-scrollbar { height: 3px; }
+  .home-process-steps::-webkit-scrollbar-thumb { background: #c9beb4; border-radius: 3px; }
+  .home-process-steps li {
+    flex: 0 0 min(78vw, 320px);
+    padding: 8px 12px 10px;
+    scroll-snap-align: center;
+  }
+  .home-process-steps li:nth-child(odd):not(:last-child),
+  .home-process-steps li:nth-child(-n + 3) { border: 0; }
+  .home-process-number { font-size: 21px; }
+  .home-process-steps p { font-size: 9px; }
+}
+

@@ -36,6 +36,7 @@
   const searchClose = document.getElementById('searchClose');
   const siteSearch = document.getElementById('siteSearch');
   const searchResults = document.getElementById('searchResults');
+  const searchSubmit = document.getElementById('searchSubmit');
 
   if (searchPanel) searchPanel.inert = true;
   let lastFocusedElement = null;
@@ -181,6 +182,19 @@
         });
       } else {
         searchResults.innerHTML = '<p class="search-empty">No matching collections or elements found.</p>';
+      }
+    });
+
+    const submitSearch = () => {
+      const firstResult = searchResults.querySelector('a');
+      if (firstResult) firstResult.click();
+      else siteSearch.focus();
+    };
+    searchSubmit?.addEventListener('click', submitSearch);
+    siteSearch.addEventListener('keydown', event => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        submitSearch();
       }
     });
   }
