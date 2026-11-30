@@ -379,11 +379,9 @@
     scroll-snap-type: x mandatory;
     scroll-padding-inline: max(18px, calc((100vw - min(78vw, 320px)) / 2));
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scrollbar-color: #c9beb4 transparent;
+    scrollbar-width: none;
   }
-  .home-process-steps::-webkit-scrollbar { height: 3px; }
-  .home-process-steps::-webkit-scrollbar-thumb { background: #c9beb4; border-radius: 3px; }
+  .home-process-steps::-webkit-scrollbar { display: none; }
   .home-process-steps li {
     flex: 0 0 min(78vw, 320px);
     padding: 8px 12px 10px;
