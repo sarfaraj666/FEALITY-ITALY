@@ -8,7 +8,7 @@
 
   if (isHomePage) {
     const homeTargets = main.querySelectorAll(
-      '.home-portfolio h2, .home-portfolio p, .home-showcase-panel, .home-benefits-eyebrow, #home-benefits-title, .home-benefits-subtitle, .home-benefit, .home-editorial figure, .home-editorial > div, .home-assurance-badge-col, .home-assurance-text-col, .home-process-eyebrow, .home-process-steps > li, .home-pathway-header, .home-pathway-content, .home-cypress-copy'
+      '.home-portfolio h2, .home-portfolio p, .home-showcase-panel, .home-benefits-eyebrow, #home-benefits-title, .home-benefits-subtitle, .home-benefit, .home-editorial figure, .home-editorial > div, .home-assurance-badge-col, .home-assurance-text-col, .home-process-eyebrow, .home-process-steps > li, .home-pathway-header, .home-pathway-content, .home-footer-art--mobile, .home-cypress-copy'
     );
     const homeObserver = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -16,15 +16,16 @@
         entry.target.classList.add('is-visible');
         homeObserver.unobserve(entry.target);
       }
-    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
 
     function initHomeReveal() {
       if (reducedMotion.matches) return;
       document.documentElement.classList.add('js-scroll');
       const vh = window.innerHeight;
+      const isDesktop = desktop.matches;
       homeTargets.forEach((el, i) => {
         el.classList.add('scroll-reveal');
-        el.style.setProperty('--reveal-delay', `${(i % 4) * 85}ms`);
+        el.style.setProperty('--reveal-delay', isDesktop ? `${(i % 4) * 85}ms` : '0ms');
         if (el.getBoundingClientRect().top < vh * 0.92) {
           el.classList.add('is-visible');
         } else {
@@ -55,7 +56,7 @@
 
     function paintHomeScroll() {
       queued = false;
-      if (reducedMotion.matches || !desktop.matches) {
+      if (reducedMotion.matches) {
         if (hero) hero.style.removeProperty('--hero-scroll-offset');
         if (cypressPhoto) cypressPhoto.style.transform = '';
         return;
@@ -69,8 +70,10 @@
       if (cypressSection && cypressPhoto) {
         const r = cypressSection.getBoundingClientRect();
         if (r.bottom > 0 && r.top < window.innerHeight) {
-          const offset = (window.innerHeight / 2 - (r.top + r.height / 2)) * 0.13;
-          cypressPhoto.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0) scale(1.12)`;
+          const factor = desktop.matches ? 0.13 : 0.08;
+          const scale = desktop.matches ? 1.12 : 1.08;
+          const offset = (window.innerHeight / 2 - (r.top + r.height / 2)) * factor;
+          cypressPhoto.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0) scale(${scale})`;
         }
       }
     }
@@ -86,7 +89,7 @@
     window.addEventListener('resize', requestHomePaint, { passive: true });
     window.addEventListener('pageshow', requestHomePaint);
     reducedMotion.addEventListener('change', requestHomePaint);
-    desktop.addEventListener('change', requestHomePaint);
+    desktop.addEventListener('change', () => { initHomeReveal(); requestHomePaint(); });
     requestHomePaint();
     return;
   }
