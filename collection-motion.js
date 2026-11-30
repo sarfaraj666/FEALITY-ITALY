@@ -3,6 +3,94 @@
   const main = document.getElementById('mainContent');
   if (!main || !('IntersectionObserver' in window)) return;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const desktop = window.matchMedia('(min-width: 901px)');
+  const isHomePage = document.body.classList.contains('home-page');
+
+  if (isHomePage) {
+    const homeTargets = main.querySelectorAll(
+      '.home-portfolio h2, .home-portfolio p, .home-showcase-panel, .home-benefits-eyebrow, #home-benefits-title, .home-benefits-subtitle, .home-benefit, .home-editorial figure, .home-editorial > div, .home-assurance-badge-col, .home-assurance-text-col, .home-process-eyebrow, .home-process-steps > li, .home-pathway-header, .home-pathway-content, .home-cypress-copy'
+    );
+    const homeObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-visible');
+        homeObserver.unobserve(entry.target);
+      }
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+    function initHomeReveal() {
+      if (reducedMotion.matches) return;
+      document.documentElement.classList.add('js-scroll');
+      const vh = window.innerHeight;
+      homeTargets.forEach((el, i) => {
+        el.classList.add('scroll-reveal');
+        el.style.setProperty('--reveal-delay', `${(i % 4) * 85}ms`);
+        if (el.getBoundingClientRect().top < vh * 0.92) {
+          el.classList.add('is-visible');
+        } else {
+          homeObserver.observe(el);
+        }
+      });
+      main.querySelectorAll('.home-showcase-panel, .home-editorial figure').forEach(el => {
+        el.classList.add('image-reveal');
+      });
+    }
+
+    function revealAllHome() {
+      homeObserver.disconnect();
+      homeTargets.forEach(el => el.classList.add('is-visible'));
+    }
+
+    initHomeReveal();
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) revealAllHome();
+      else initHomeReveal();
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) revealAllHome(); });
+
+    const hero = main.querySelector('.home-hero');
+    const cypressSection = main.querySelector('.home-cypress-transition');
+    const cypressPhoto = main.querySelector('.home-cypress-photo');
+    let queued = false;
+
+    function paintHomeScroll() {
+      queued = false;
+      if (reducedMotion.matches || !desktop.matches) {
+        if (hero) hero.style.removeProperty('--hero-scroll-offset');
+        if (cypressPhoto) cypressPhoto.style.transform = '';
+        return;
+      }
+      if (hero) {
+        const rect = hero.getBoundingClientRect();
+        const progress = Math.min(1, Math.max(0, -rect.top / rect.height));
+        const distance = Math.min(48, rect.height * 0.055) * progress;
+        hero.style.setProperty('--hero-scroll-offset', `${distance.toFixed(2)}px`);
+      }
+      if (cypressSection && cypressPhoto) {
+        const r = cypressSection.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) {
+          const offset = (window.innerHeight / 2 - (r.top + r.height / 2)) * 0.13;
+          cypressPhoto.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0) scale(1.12)`;
+        }
+      }
+    }
+
+    function requestHomePaint() {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(paintHomeScroll);
+      }
+    }
+
+    window.addEventListener('scroll', requestHomePaint, { passive: true });
+    window.addEventListener('resize', requestHomePaint, { passive: true });
+    window.addEventListener('pageshow', requestHomePaint);
+    reducedMotion.addEventListener('change', requestHomePaint);
+    desktop.addEventListener('change', requestHomePaint);
+    requestHomePaint();
+    return;
+  }
+
   const selector = '.section-header, .home-collections-grid > article, .home-pathway-grid > div, .collection-featured-grid > *, .collection-detail-grid > *, .collection-editorial-copy, #kitchen-grid > *, .intro-grid, .statement-content, .showroom-copy, .journal-grid > article';
   const seen = new WeakSet();
   const observer = new IntersectionObserver(entries => {
@@ -48,7 +136,6 @@
 
   // Gentle image depth on desktop. A shared hero variable also applies to new slider images.
   const hero = main.querySelector('.home-hero, .collection-hero');
-  const desktop = window.matchMedia('(min-width: 901px)');
   if (!hero) return;
   let frame = 0;
   function paintHero() {

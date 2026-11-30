@@ -42,8 +42,14 @@
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
   :is(.home-hero, .collection-hero) img.hero-background {
     /* Individual transforms coexist with the entrance animation and slider crossfade. */
-    scale: 1.06;
+    scale: 1.08;
     translate: 0 var(--hero-scroll-offset, 0px);
+  }
+  .home-cypress-transition {
+    overflow: hidden;
+  }
+  .home-cypress-photo {
+    will-change: transform;
   }
 }
 @media (prefers-reduced-motion: reduce) {
