@@ -53,6 +53,7 @@
     const hero = main.querySelector('.home-hero');
     const cypressSection = main.querySelector('.home-cypress-transition');
     const cypressPhoto = main.querySelector('.home-cypress-photo');
+    const pathwaySection = main.querySelector('.home-pathway');
     const collectionPanels = [...main.querySelectorAll('.home-showcase-panel')];
     let queued = false;
 
@@ -61,6 +62,7 @@
       if (reducedMotion.matches) {
         if (hero) hero.style.removeProperty('--hero-scroll-offset');
         if (cypressPhoto) cypressPhoto.style.transform = '';
+        if (pathwaySection) pathwaySection.style.removeProperty('--home-pathway-scroll-y');
         collectionPanels.forEach(panel => panel.querySelector('img')?.style.removeProperty('--home-card-scroll-y'));
         return;
       }
@@ -77,6 +79,20 @@
           const scale = desktop.matches ? 1.12 : 1.08;
           const offset = (window.innerHeight / 2 - (r.top + r.height / 2)) * factor;
           cypressPhoto.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0) scale(${scale})`;
+        }
+      }
+      if (pathwaySection) {
+        if (!mobile.matches) {
+          pathwaySection.style.removeProperty('--home-pathway-scroll-y');
+        } else {
+          const rect = pathwaySection.getBoundingClientRect();
+          if (rect.bottom > 0 && rect.top < window.innerHeight) {
+            const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
+            const offset = (progress - 0.5) * 150;
+            pathwaySection.style.setProperty('--home-pathway-scroll-y', `${offset.toFixed(1)}px`);
+          } else {
+            pathwaySection.style.removeProperty('--home-pathway-scroll-y');
+          }
         }
       }
       collectionPanels.forEach(panel => {
