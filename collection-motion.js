@@ -4,6 +4,7 @@
   if (!main || !('IntersectionObserver' in window)) return;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = window.matchMedia('(min-width: 901px)');
+  const mobile = window.matchMedia('(max-width: 768px)');
   const isHomePage = document.body.classList.contains('home-page');
 
   if (isHomePage) {
@@ -52,6 +53,7 @@
     const hero = main.querySelector('.home-hero');
     const cypressSection = main.querySelector('.home-cypress-transition');
     const cypressPhoto = main.querySelector('.home-cypress-photo');
+    const collectionPanels = [...main.querySelectorAll('.home-showcase-panel')];
     let queued = false;
 
     function paintHomeScroll() {
@@ -59,6 +61,7 @@
       if (reducedMotion.matches) {
         if (hero) hero.style.removeProperty('--hero-scroll-offset');
         if (cypressPhoto) cypressPhoto.style.transform = '';
+        collectionPanels.forEach(panel => panel.querySelector('img')?.style.removeProperty('--home-card-scroll-y'));
         return;
       }
       if (hero) {
@@ -76,6 +79,22 @@
           cypressPhoto.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0) scale(${scale})`;
         }
       }
+      collectionPanels.forEach(panel => {
+        const image = panel.querySelector('img');
+        if (!image) return;
+        if (!mobile.matches) {
+          image.style.removeProperty('--home-card-scroll-y');
+          return;
+        }
+        const rect = panel.getBoundingClientRect();
+        if (rect.bottom <= 0 || rect.top >= window.innerHeight) {
+          image.style.removeProperty('--home-card-scroll-y');
+          return;
+        }
+        const distanceFromCenter = window.innerHeight / 2 - (rect.top + rect.height / 2);
+        const offset = Math.max(-7, Math.min(7, distanceFromCenter * 0.035));
+        image.style.setProperty('--home-card-scroll-y', `${offset.toFixed(1)}px`);
+      });
     }
 
     function requestHomePaint() {
@@ -89,6 +108,7 @@
     window.addEventListener('resize', requestHomePaint, { passive: true });
     window.addEventListener('pageshow', requestHomePaint);
     reducedMotion.addEventListener('change', requestHomePaint);
+    mobile.addEventListener('change', requestHomePaint);
     desktop.addEventListener('change', () => { initHomeReveal(); requestHomePaint(); });
     requestHomePaint();
     return;
