@@ -9,7 +9,7 @@
 
   if (isHomePage) {
     const homeTargets = main.querySelectorAll(
-      '.home-portfolio h2, .home-portfolio p, .home-showcase-panel, .home-benefits-eyebrow, #home-benefits-title, .home-benefits-subtitle, .home-benefit, .home-editorial figure, .home-editorial > div, .home-assurance-badge-col, .home-assurance-text-col, .home-process-eyebrow, .home-process-steps > li, .home-pathway-header, .home-pathway-content, .home-footer-art--mobile, .home-cypress-copy'
+      '.home-portfolio h2, .home-portfolio p, .home-showcase-panel, .home-benefits-eyebrow, #home-benefits-title, .home-benefits-subtitle, .home-benefit, .home-editorial figure, .home-editorial > div, .home-assurance-badge-col, .home-assurance-text-col, .home-process-intro h2, .home-process-steps > li, .home-pathway-header, .home-pathway-content, .home-footer-art--mobile, .home-cypress-copy'
     );
     const homeObserver = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -54,8 +54,33 @@
     const cypressSection = main.querySelector('.home-cypress-transition');
     const cypressPhoto = main.querySelector('.home-cypress-photo');
     const pathwaySection = main.querySelector('.home-pathway');
+    const processSteps = main.querySelector('.home-process-layout');
     const collectionPanels = [...main.querySelectorAll('.home-showcase-panel')];
     let queued = false;
+
+    if (processSteps) {
+      let dragStartX = 0;
+      let dragScrollLeft = 0;
+      let draggingProcess = false;
+      processSteps.addEventListener('pointerdown', event => {
+        if (event.pointerType !== 'mouse' || event.button !== 0 || processSteps.scrollWidth <= processSteps.clientWidth) return;
+        draggingProcess = true;
+        dragStartX = event.clientX;
+        dragScrollLeft = processSteps.scrollLeft;
+        processSteps.classList.add('is-dragging');
+        processSteps.setPointerCapture(event.pointerId);
+      });
+      processSteps.addEventListener('pointermove', event => {
+        if (draggingProcess) processSteps.scrollLeft = dragScrollLeft - (event.clientX - dragStartX);
+      });
+      const stopProcessDrag = () => {
+        draggingProcess = false;
+        processSteps.classList.remove('is-dragging');
+      };
+      processSteps.addEventListener('pointerup', stopProcessDrag);
+      processSteps.addEventListener('pointercancel', stopProcessDrag);
+      processSteps.addEventListener('lostpointercapture', stopProcessDrag);
+    }
 
     function paintHomeScroll() {
       queued = false;
