@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="collection-pages.css?v=17" />
   <link rel="stylesheet" href="mobile-refinement.css?v=4" />
   <link rel="stylesheet" href="home-showcase.css?v=43" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="testimonials.css?v=2" />
   <link rel="stylesheet" href="page-polish.css?v=1" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="menu.css?v=7" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="collection-motion.css?v=4" media="print" onload="this.media='all'" />
@@ -218,12 +219,32 @@
         <p><strong>Built to last. Designed with nature in mind.</strong></p>
       </div>
     </div>
-  </main>
-
-  <footer class="site-footer site-footer--landscape" id="site-footer" aria-label="FEALITY ITALY">
     <div class="home-footer-art home-footer-art--desktop" aria-hidden="true">
       <img src="assets/Home/footr.png" alt="" loading="lazy" decoding="async" />
     </div>
+    <section class="home-testimonials" aria-labelledby="testimonials-title" data-testimonials>
+      <div class="home-testimonials-glow" aria-hidden="true"></div>
+      <div class="home-testimonials-panel">
+        <span class="home-testimonials-quote" aria-hidden="true">&ldquo;</span>
+        <h2 id="testimonials-title">What our Clients say!</h2>
+        <span class="home-testimonials-underline" aria-hidden="true"><span></span><i></i></span>
+      </div>
+      <div class="home-testimonials-stage" tabindex="0" aria-label="Customer reviews carousel">
+                <div class="home-testimonials-track">
+          <article class="home-testimonial-card"><h3>Aarav Mehta</h3><p>Our kitchen layout feels easier to use, and the storage works well for us. The team listened to what we needed and helped plan every corner without making the space feel crowded.</p></article>
+          <article class="home-testimonial-card"><h3>Priya Sharma</h3><p>The team listened to our needs and helped us choose a clean, practical design.</p></article>
+          <article class="home-testimonial-card"><h3>Rohan Patel</h3><p>The finish looks elegant, and every detail feels carefully planned. We especially liked how the design balances everyday function with a simple, uncluttered look.</p></article>
+          <article class="home-testimonial-card"><h3>Ananya Desai</h3><p>We liked how clearly the options were explained from the first discussion.</p></article>
+          <article class="home-testimonial-card"><h3>Vikram Nair</h3><p>The final design makes better use of our space and feels right for our home. The storage is practical, the layout feels open, and each detail works naturally in our daily routine.</p></article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer site-footer--landscape" id="site-footer" aria-label="FEALITY ITALY">
+
+
     <div class="site-footer-inner">
       <h2>Talk to Us <a href="tel:+919522251777">9522251777</a></h2>
       <p class="footer-warranty">Every FEALITY ITALY product comes with a lifetime warranty.</p>
@@ -249,5 +270,6 @@
   <a class="floating-whatsapp" href="https://wa.me/919522251777?text=Hello%20FEALITY%20ITALY%2C%20I%20would%20like%20to%20know%20more%20about%20your%20interior%20designs." target="_blank" rel="noopener noreferrer" aria-label="Chat with FEALITY ITALY on WhatsApp (opens in a new tab)">
     <img src="assets/images/whatsapp-contact.svg" alt="" width="27" height="27" />
   </a>
+  <script src="testimonials.js" defer></script>
 </body>
 </html>
