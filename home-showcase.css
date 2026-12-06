@@ -193,6 +193,28 @@
   background: linear-gradient(transparent, rgba(0, 0, 0, .64));
 }
 
+@media (min-width: 769px) {
+  .home-page .home-showcase-label {
+    inset: auto 0 9%;
+    padding: 4px 16px;
+    background: rgb(18 18 18 / 52%);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  body.home-page.polished-page #mainContent .home-showcase-label h3 {
+    font: 400 13px/1.4 var(--font-ui);
+    letter-spacing: .035em;
+  }
+  body.home-page.polished-page #mainContent .home-showcase-panel:is(.home-showcase-panel--kitchen, .home-showcase-panel--wardrobes, .home-showcase-panel--vanity) .home-showcase-label h3 {
+    font-weight: 400;
+  }
+  body.home-page.polished-page #mainContent .home-showcase-label h3::after {
+    width: 38px;
+    margin: 3px auto 0;
+    opacity: .45;
+  }
+}
+
 .home-page .home-showcase-label h3 {
   margin: 0;
   color: inherit;
@@ -315,6 +337,21 @@
   }
 }
 @media (max-width: 768px) {
+  .home-page #mainContent .home-editorial {
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+  body.home-page.polished-page #mainContent .home-editorial > figure {
+    width: calc(100% + clamp(44px, 12vw, 92px));
+    margin-left: calc(0px - clamp(22px, 6vw, 46px));
+    margin-right: 0;
+  }
+  body.home-page.polished-page #mainContent .home-editorial > figure img {
+    width: 100%;
+    height: 155px;
+    margin-inline: auto;
+    object-fit: cover;
+  }
   .home-page .home-showcase-grid {
     display: flex;
     flex-direction: column;
