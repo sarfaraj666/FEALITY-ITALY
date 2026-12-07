@@ -157,7 +157,7 @@
 
   if (document.body.classList.contains('about-page')) {
     const aboutTargets = main.querySelectorAll(
-      '.about-stat, .about-story-header > div, .about-story-figure, .brand-principle, .about-craft-shield, .about-craft-copy, .brand-intro, .brand-card, .about-approach-copy, .brand-approach li, .brand-enquiry-inner'
+      '.about-manifesto-inner, .about-stat, .brand-details .about-eyebrow, #detail-title, .brand-philosophy, .brand-principle, .about-story-figure, .about-craft-shield, .about-craft-copy, .brand-intro, .brand-card, .about-approach-copy, .brand-approach li, .brand-enquiry-inner'
     );
     const aboutObserver = new IntersectionObserver(entries => {
       for (const entry of entries) {

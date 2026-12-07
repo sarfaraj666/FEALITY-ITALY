@@ -1,26 +1,25 @@
-/* About page only: Warm Italian Editorial luxury treatment with champagne gold & dark contrast sections. */
+/* About page only: Poliform / Boffi / Molteni&C inspired Italian architectural monograph layout. */
 body.about-page #mainContent.brand-experience {
-  --about-paper: #f6f3ed;
+  --about-paper: #f6f3ee;
   --about-cream: #faf8f4;
-  --about-stone: #ebe5dc;
-  --about-obsidian: #181715;
-  --about-charcoal: #1e1c19;
-  --about-gold: #b8986b;
-  --about-gold-light: #d6bc93;
-  --about-ink: #1e1d1a;
+  --about-stone: #ece7de;
+  --about-obsidian: #161513;
+  --about-gold: #a8895e;
+  --about-gold-light: #cbb086;
+  --about-ink: #1b1a17;
   --about-muted: #66635c;
-  --about-rule: rgba(91, 81, 67, 0.16);
+  --about-rule: rgba(27, 26, 23, 0.14);
   background: var(--about-paper);
   color: var(--about-ink);
 }
 
-/* Shared Eyebrow & Pill CTAs */
+/* Editorial Eyebrow & Architectural Hairline Buttons */
 body.about-page .about-eyebrow {
   margin: 0 0 14px;
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--about-gold);
 }
@@ -29,52 +28,51 @@ body.about-page .about-eyebrow--gold {
   color: var(--about-gold-light);
 }
 
-body.about-page .about-cta-pill {
+body.about-page .about-arch-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  min-height: 46px;
-  padding: 12px 26px;
-  border-radius: 999px;
+  gap: 16px;
+  min-height: 48px;
+  padding: 13px 30px;
+  border-radius: 0;
   border: 1px solid var(--about-ink);
   color: var(--about-ink);
   background: transparent;
   font-family: var(--font-ui);
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background 0.32s cubic-bezier(0.16, 1, 0.3, 1), color 0.32s ease, border-color 0.32s ease;
 }
 
-body.about-page .about-cta-pill:hover {
-  background: var(--about-ink);
-  color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.22);
-}
-
-body.about-page .about-cta-pill--dark {
+body.about-page .about-arch-btn--dark {
   background: var(--about-obsidian);
   border-color: var(--about-obsidian);
   color: #ffffff;
 }
 
-body.about-page .about-cta-pill--dark:hover {
+body.about-page .about-arch-btn--dark:hover {
   background: #2f2c27;
   border-color: #2f2c27;
 }
 
-body.about-page .about-cta-pill--outline {
-  border-color: rgba(30, 29, 26, 0.38);
+body.about-page .about-arch-btn--outline {
+  border-color: rgba(27, 26, 23, 0.38);
 }
 
-/* Hero Section */
+body.about-page .about-arch-btn--outline:hover {
+  background: var(--about-obsidian);
+  border-color: var(--about-obsidian);
+  color: #ffffff;
+}
+
+/* 00 / Full-Bleed Architectural Hero */
 body.about-page .brand-hero {
-  min-height: min(760px, 82svh);
-  padding-inline: clamp(28px, 8vw, 140px);
+  min-height: min(820px, 86svh);
+  padding-inline: clamp(26px, 8vw, 132px);
   background: var(--about-obsidian);
   overflow: hidden;
 }
@@ -87,97 +85,105 @@ body.about-page .brand-hero > img {
 }
 
 body.about-page .brand-hero::before {
-  background: linear-gradient(90deg, rgba(12, 12, 11, 0.82) 0%, rgba(12, 12, 11, 0.56) 38%, rgba(12, 12, 11, 0.14) 80%),
-    linear-gradient(0deg, rgba(12, 12, 11, 0.34), transparent 50%);
+  background: linear-gradient(90deg, rgba(12, 12, 11, 0.84) 0%, rgba(12, 12, 11, 0.56) 38%, rgba(12, 12, 11, 0.12) 80%),
+    linear-gradient(0deg, rgba(12, 12, 11, 0.38), transparent 50%);
 }
 
 body.about-page .brand-hero-copy {
-  max-width: 760px;
+  max-width: 780px;
 }
 
 body.about-page .brand-hero .eyebrow {
   color: var(--about-gold-light);
-  letter-spacing: 0.24em;
-  font-size: 11px;
+  letter-spacing: 0.26em;
+  font-size: 10.5px;
   font-weight: 600;
   text-transform: uppercase;
 }
 
 body.about-page .brand-hero h1 {
-  max-width: 9ch;
-  margin-block: 18px;
-  font-size: clamp(54px, 6.8vw, 102px);
-  line-height: 0.99;
-  letter-spacing: -0.035em;
+  max-width: 10ch;
+  margin-block: 18px 20px;
+  font-size: clamp(50px, 6.4vw, 96px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
 }
 
 body.about-page .brand-hero-copy > p:not(.eyebrow) {
   max-width: 44ch;
   font-style: normal;
-  font-size: clamp(15px, 1.25vw, 18px);
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.88);
+  font-size: clamp(15px, 1.2vw, 17.5px);
+  line-height: 1.72;
+  color: rgba(255, 255, 255, 0.86);
 }
 
 body.about-page .brand-button {
   min-height: 48px;
-  margin-top: 26px;
-  border-radius: 999px;
-  border-color: rgba(255, 255, 255, 0.58);
-  padding-inline: 26px;
-  font-size: 11px;
+  margin-top: 28px;
+  border-radius: 0;
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  padding: 13px 28px;
+  font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 body.about-page .brand-button:hover {
   background: #ffffff;
   color: var(--about-obsidian);
   border-color: #ffffff;
-  transform: translateY(-2px);
 }
 
-/* Signature Stats Strip */
-body.about-page .about-stats-bar {
+/* Boffi / Molteni Manifesto Quote & Heritage Index */
+body.about-page .about-manifesto-band {
   background: var(--about-obsidian);
   color: #ffffff;
-  padding: clamp(28px, 3.6vw, 44px) clamp(26px, 8vw, 132px);
-  border-bottom: 1px solid rgba(214, 188, 147, 0.22);
+  padding: clamp(56px, 7vw, 96px) clamp(26px, 8vw, 132px) clamp(40px, 5vw, 64px);
+  border-bottom: 1px solid rgba(203, 176, 134, 0.2);
+}
+
+body.about-page .about-manifesto-inner {
+  max-width: 940px;
+  margin-bottom: clamp(44px, 5.5vw, 72px);
+}
+
+body.about-page .about-manifesto-quote {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 2.7vw, 40px);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: rgba(255, 255, 255, 0.95);
 }
 
 body.about-page .about-stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: clamp(28px, 3.5vw, 42px);
   gap: 24px 0;
-  align-items: center;
 }
 
 body.about-page .about-stat {
   position: relative;
-  padding: 4px clamp(16px, 2.5vw, 32px);
-  text-align: center;
+  padding-right: clamp(16px, 2.5vw, 32px);
 }
 
-body.about-page .about-stat + .about-stat::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 15%;
-  height: 70%;
-  width: 1px;
-  background: linear-gradient(180deg, transparent, rgba(214, 188, 147, 0.4), transparent);
+body.about-page .about-stat + .about-stat {
+  padding-left: clamp(18px, 2.8vw, 36px);
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 body.about-page .about-stat-value {
   display: block;
   font-family: var(--font-heading);
-  font-size: clamp(26px, 2.5vw, 38px);
+  font-size: clamp(26px, 2.4vw, 36px);
   font-weight: 400;
   line-height: 1.1;
   color: var(--about-gold-light);
-  letter-spacing: -0.01em;
 }
 
 body.about-page .about-stat-label {
@@ -188,42 +194,32 @@ body.about-page .about-stat-label {
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.65);
 }
 
-/* Editorial Story & 4 Pillars */
+/* 01 / Poliform Stylebook Sticky Editorial Split */
 body.about-page .brand-section {
   padding-inline: clamp(26px, 8vw, 132px);
   border-color: var(--about-rule);
 }
 
 body.about-page .brand-details {
-  padding-block: clamp(64px, 8vw, 112px);
+  padding-block: clamp(72px, 8.5vw, 120px);
   background: var(--about-cream);
 }
 
-body.about-page .about-story-header {
+body.about-page .about-editorial-split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.95fr);
-  gap: clamp(32px, 6vw, 90px);
-  align-items: center;
-  margin-bottom: clamp(44px, 6vw, 76px);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(40px, 6.5vw, 110px);
+  align-items: start;
 }
 
-body.about-page .about-story-figure {
-  margin: 0;
-  overflow: hidden;
-  border-radius: 3px;
-  background: #dfd9cf;
-  box-shadow: 0 22px 48px -14px rgba(24, 23, 21, 0.16);
-}
-
-body.about-page .about-story-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+@media (min-width: 961px) {
+  body.about-page .about-sticky-col {
+    position: sticky;
+    top: 112px;
+  }
 }
 
 body.about-page .brand-details h2,
@@ -231,99 +227,123 @@ body.about-page #design-experience .brand-intro h2,
 body.about-page .brand-approach h2,
 body.about-page .brand-enquiry h2,
 body.about-page .about-craft-copy h2 {
-  font-size: clamp(34px, 3.8vw, 56px);
+  font-size: clamp(32px, 3.6vw, 52px);
   line-height: 1.06;
   letter-spacing: -0.025em;
 }
 
 body.about-page .brand-details .brand-philosophy {
-  max-width: 56ch;
-  margin: 20px 0 0;
+  max-width: 52ch;
+  margin: 18px 0 clamp(32px, 4vw, 48px);
   color: var(--about-muted);
-  font-size: clamp(15.5px, 1.2vw, 18px);
+  font-size: clamp(15px, 1.15vw, 17px);
   line-height: 1.8;
 }
 
 body.about-page .brand-principles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0;
   border-top: 1px solid var(--about-rule);
-  padding-top: clamp(28px, 3.5vw, 44px);
 }
 
 body.about-page .brand-principle {
-  position: relative;
-  padding: 20px clamp(16px, 2.2vw, 30px);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 22px 20px 22px 0;
+  border-bottom: 1px solid var(--about-rule);
 }
 
-body.about-page .brand-principle:first-child {
-  padding-left: 0;
+body.about-page .brand-principle:nth-child(even) {
+  padding-left: 22px;
+  padding-right: 0;
+  border-left: 1px solid var(--about-rule);
 }
 
-body.about-page .brand-principle::after {
-  content: "";
-  position: absolute;
-  left: clamp(16px, 2.2vw, 30px);
-  top: 0;
-  width: 0;
-  height: 2px;
-  background: var(--about-gold);
-  transition: width 0.35s ease;
+body.about-page .brand-principle + .brand-principle {
+  border-left: 0;
 }
 
-body.about-page .brand-principle:first-child::after {
-  left: 0;
-}
-
-body.about-page .brand-principle:hover::after {
-  width: 44px;
+body.about-page .brand-principle:nth-child(even) {
+  border-left: 1px solid var(--about-rule);
 }
 
 body.about-page .principle-index {
-  display: inline-block;
-  margin-bottom: 10px;
+  display: block;
+  margin-bottom: 8px;
   font-family: var(--font-heading);
-  font-size: 14px;
+  font-size: 13px;
   color: var(--about-gold);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
 }
 
 body.about-page .brand-principles h3 {
-  font-size: clamp(21px, 1.9vw, 26px);
+  font-size: clamp(19px, 1.5vw, 22px);
   margin: 0;
 }
 
-body.about-page .brand-principles p,
-body.about-page .brand-card p {
+body.about-page .brand-principles p {
+  margin-top: 8px;
+  font-size: 13.5px;
   color: var(--about-muted);
-  line-height: 1.72;
+  line-height: 1.68;
 }
 
-/* Dark Architectural SS 304 Craft Banner */
+body.about-page .about-gallery-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4.5vw, 56px);
+}
+
+body.about-page .about-story-figure {
+  margin: 0;
+  background: transparent;
+}
+
+body.about-page .about-story-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+body.about-page .about-story-figure--secondary img {
+  aspect-ratio: 16 / 10;
+}
+
+body.about-page .about-story-figure figcaption {
+  margin-top: 12px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--about-muted);
+}
+
+/* 02 / Dark Basalt SS 304 Material Permanence Spread */
 body.about-page .about-craft-banner {
-  background: linear-gradient(135deg, var(--about-obsidian) 0%, #26231e 100%);
+  background: var(--about-obsidian);
   color: #ffffff;
-  padding: clamp(56px, 7vw, 96px) clamp(26px, 8vw, 132px);
-  border-bottom: 1px solid rgba(214, 188, 147, 0.2);
+  padding: clamp(64px, 7.5vw, 108px) clamp(26px, 8vw, 132px);
+  border-bottom: 1px solid rgba(203, 176, 134, 0.2);
 }
 
 body.about-page .about-craft-grid {
   display: grid;
-  grid-template-columns: minmax(170px, 230px) minmax(0, 1fr);
-  gap: clamp(32px, 6vw, 84px);
+  grid-template-columns: minmax(170px, 220px) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 88px);
   align-items: center;
-  max-width: 1180px;
+  max-width: 1240px;
   margin: 0 auto;
 }
 
 body.about-page .about-craft-shield img {
   display: block;
   width: 100%;
-  max-width: 220px;
+  max-width: 210px;
   height: auto;
   margin: 0 auto;
-  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.45));
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.5));
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 body.about-page .about-craft-banner:hover .about-craft-shield img {
@@ -337,34 +357,47 @@ body.about-page .about-craft-copy h2 {
 
 body.about-page .about-craft-copy p:not(.about-eyebrow) {
   max-width: 64ch;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.8);
   font-size: clamp(14.5px, 1.15vw, 16.5px);
-  line-height: 1.8;
-  margin: 0 0 26px;
+  line-height: 1.82;
+  margin: 0 0 32px;
 }
 
-body.about-page .about-craft-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+body.about-page .about-craft-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 22px;
+  gap: 20px 0;
 }
 
-body.about-page .about-craft-tags span {
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(214, 188, 147, 0.42);
-  background: rgba(214, 188, 147, 0.08);
-  color: var(--about-gold-light);
+body.about-page .about-craft-specs > div {
+  padding-right: 18px;
+}
+
+body.about-page .about-craft-specs > div + div {
+  padding-left: 22px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+body.about-page .about-craft-specs dt {
   font-family: var(--font-ui);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--about-gold-light);
+  margin-bottom: 6px;
 }
 
-/* 4 Collections Grid */
+body.about-page .about-craft-specs dd {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(17px, 1.4vw, 21px);
+  color: #ffffff;
+}
+
+/* 03 / 4-Collection Architectural Monograph Grid */
 body.about-page #design-experience {
   padding-block: clamp(72px, 8.5vw, 120px);
   background: var(--about-stone);
@@ -378,7 +411,7 @@ body.about-page #design-experience .brand-intro {
 }
 
 body.about-page #design-experience .brand-intro h2 {
-  max-width: 12ch;
+  max-width: 13ch;
 }
 
 body.about-page #design-experience .brand-intro p:not(.about-eyebrow) {
@@ -403,17 +436,30 @@ body.about-page .brand-photo {
   position: relative;
   background: #d8d3ca;
   aspect-ratio: 4 / 4.8;
-  border-radius: 2px;
+  border-radius: 0;
   overflow: hidden;
-  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.16);
+}
+
+body.about-page .brand-card-num {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #ffffff;
+  background: rgba(22, 21, 19, 0.56);
+  padding: 5px 9px;
 }
 
 body.about-page .brand-photo::after {
   position: absolute;
-  inset: 48% 0 0;
+  inset: 50% 0 0;
   content: "";
   pointer-events: none;
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.22), transparent);
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.24), transparent);
 }
 
 body.about-page .brand-photo img {
@@ -422,7 +468,7 @@ body.about-page .brand-photo img {
   height: 100%;
   aspect-ratio: auto;
   object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 body.about-page .brand-card:hover .brand-photo img,
@@ -434,30 +480,34 @@ body.about-page .brand-card h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 18px 0 0;
-  font-size: clamp(20px, 1.8vw, 26px);
+  margin: 16px 0 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--about-rule);
+  font-size: clamp(20px, 1.75vw, 25px);
 }
 
 body.about-page .brand-card h3::after {
-  content: "↗";
-  font: 17px var(--font-ui);
+  content: "→";
+  font: 16px var(--font-ui);
   color: var(--about-gold);
   transition: transform 0.25s ease;
 }
 
 body.about-page .brand-card:hover h3::after {
-  transform: translate(3px, -3px);
+  transform: translateX(4px);
 }
 
 body.about-page .brand-card p {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   font-size: 13.5px;
+  color: var(--about-muted);
+  line-height: 1.7;
 }
 
-/* Process / Approach Section */
+/* 04 / Bespoke Process */
 body.about-page .brand-approach {
-  padding-block: clamp(68px, 8vw, 112px);
-  grid-template-columns: minmax(0, 0.9fr) minmax(300px, 0.8fr);
+  padding-block: clamp(72px, 8.5vw, 118px);
+  grid-template-columns: minmax(0, 0.9fr) minmax(300px, 0.85fr);
   gap: clamp(32px, 8vw, 120px);
   background: var(--about-cream);
 }
@@ -466,20 +516,21 @@ body.about-page .brand-approach > div > p:not(.about-eyebrow) {
   max-width: 48ch;
   color: var(--about-muted);
   line-height: 1.8;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 body.about-page .brand-approach ol {
   counter-reset: about-steps;
   list-style: none;
+  border-top: 1px solid var(--about-rule);
 }
 
 body.about-page .brand-approach li {
   position: relative;
-  padding: 20px 12px 20px 52px;
-  border-color: var(--about-rule);
+  padding: 22px 12px 22px 54px;
+  border-bottom: 1px solid var(--about-rule);
   font-size: clamp(16px, 1.3vw, 19px);
-  transition: transform 0.28s ease, border-color 0.28s ease, color 0.28s ease;
+  transition: transform 0.28s ease, border-color 0.28s ease;
 }
 
 body.about-page .brand-approach li:hover {
@@ -500,10 +551,10 @@ body.about-page .brand-approach li::marker {
   content: "";
 }
 
-/* Closing Consultation Banner */
+/* Private Consultation Closing Spread */
 body.about-page .brand-enquiry {
-  padding-block: clamp(72px, 9vw, 124px);
-  background: linear-gradient(180deg, #e7e0d4 0%, #ded5c6 100%);
+  padding-block: clamp(76px, 9.5vw, 130px);
+  background: linear-gradient(180deg, #e5ded2 0%, #dcd3c4 100%);
 }
 
 body.about-page .brand-enquiry-inner {
@@ -527,11 +578,11 @@ body.about-page .about-enquiry-actions {
   flex-wrap: wrap;
   justify-content: center;
   gap: 14px;
-  margin-top: 28px;
+  margin-top: 30px;
 }
 
 body.about-page .brand-enquiry-status {
-  margin-top: 24px;
+  margin-top: 26px;
   color: #625e57;
   font-size: 13px;
 }
@@ -546,9 +597,9 @@ body.about-page .brand-enquiry a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px 22px;
   }
-  body.about-page .about-story-header {
+  body.about-page .about-editorial-split {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 44px;
   }
 }
 
@@ -559,20 +610,24 @@ body.about-page .brand-enquiry a {
   }
   body.about-page .brand-hero h1 {
     max-width: 10ch;
-    font-size: clamp(44px, 11.5vw, 64px);
+    font-size: clamp(42px, 11vw, 62px);
   }
   body.about-page .brand-hero::before {
     background: linear-gradient(0deg, rgba(10, 11, 10, 0.86), rgba(10, 11, 10, 0.5) 54%, rgba(10, 11, 10, 0.12));
   }
-  body.about-page .about-stats-bar {
-    padding: 26px 22px;
+  body.about-page .about-manifesto-band {
+    padding: 48px 22px 36px;
   }
   body.about-page .about-stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 12px;
+    gap: 24px 0;
   }
-  body.about-page .about-stat:nth-child(odd)::before {
-    display: none;
+  body.about-page .about-stat:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  body.about-page .about-stat:nth-child(even) {
+    padding-left: 20px;
   }
   body.about-page .brand-section {
     padding-inline: 22px;
@@ -588,33 +643,32 @@ body.about-page .brand-enquiry a {
     font-size: clamp(32px, 8.5vw, 44px);
   }
   body.about-page .brand-principles {
-    gap: 0;
-    padding-top: 12px;
+    grid-template-columns: 1fr;
   }
   body.about-page .brand-principle,
-  body.about-page .brand-principle:first-child {
+  body.about-page .brand-principle:nth-child(even) {
     padding: 20px 0;
-  }
-  body.about-page .brand-principle + .brand-principle {
-    border-top: 1px solid var(--about-rule);
     border-left: 0;
   }
-  body.about-page .brand-principle::after {
-    left: 0;
-  }
   body.about-page .about-craft-banner {
-    padding: 48px 22px;
+    padding: 52px 22px;
     text-align: center;
   }
   body.about-page .about-craft-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 26px;
   }
   body.about-page .about-craft-shield img {
-    max-width: 165px;
+    max-width: 160px;
   }
-  body.about-page .about-craft-tags {
-    justify-content: center;
+  body.about-page .about-craft-specs {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  body.about-page .about-craft-specs > div,
+  body.about-page .about-craft-specs > div + div {
+    padding: 0;
+    border-left: 0;
   }
   body.about-page #design-experience {
     padding-block: 56px;
@@ -634,9 +688,6 @@ body.about-page .brand-enquiry a {
   body.about-page .brand-photo {
     aspect-ratio: 4 / 3;
   }
-  body.about-page .brand-card h3 {
-    margin-top: 14px;
-  }
   body.about-page .brand-approach {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -654,9 +705,8 @@ body.about-page .brand-enquiry a {
   }
   body.about-page .brand-card img,
   body.about-page .brand-card h3::after,
-  body.about-page .brand-principle,
   body.about-page .brand-approach li,
-  body.about-page .about-cta-pill {
+  body.about-page .about-arch-btn {
     transition: none;
   }
 }
