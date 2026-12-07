@@ -155,6 +155,77 @@
     return;
   }
 
+  if (document.body.classList.contains('about-page')) {
+    const aboutTargets = main.querySelectorAll(
+      '.about-stat, .about-story-header > div, .about-story-figure, .brand-principle, .about-craft-shield, .about-craft-copy, .brand-intro, .brand-card, .about-approach-copy, .brand-approach li, .brand-enquiry-inner'
+    );
+    const aboutObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-visible');
+        aboutObserver.unobserve(entry.target);
+      }
+    }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+
+    function initAboutReveal() {
+      if (reducedMotion.matches) return;
+      document.documentElement.classList.add('js-scroll');
+      const vh = window.innerHeight;
+      const isDesktop = desktop.matches;
+      aboutTargets.forEach((el, i) => {
+        el.classList.add('scroll-reveal');
+        el.style.setProperty('--reveal-delay', isDesktop ? `${(i % 4) * 85}ms` : '0ms');
+        if (el.getBoundingClientRect().top < vh * 0.92) {
+          el.classList.add('is-visible');
+        } else {
+          aboutObserver.observe(el);
+        }
+      });
+      main.querySelectorAll('.about-story-figure, .brand-photo').forEach(el => {
+        el.classList.add('image-reveal');
+      });
+    }
+
+    function revealAllAbout() {
+      aboutObserver.disconnect();
+      aboutTargets.forEach(el => el.classList.add('is-visible'));
+    }
+
+    initAboutReveal();
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) revealAllAbout();
+      else initAboutReveal();
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) revealAllAbout(); });
+
+    const aboutHero = main.querySelector('.brand-hero');
+    let aboutQueued = false;
+    function paintAboutScroll() {
+      aboutQueued = false;
+      if (reducedMotion.matches || !aboutHero) {
+        if (aboutHero) aboutHero.style.removeProperty('--about-hero-y');
+        return;
+      }
+      const rect = aboutHero.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, -rect.top / rect.height));
+      const distance = Math.min(44, rect.height * 0.055) * progress;
+      aboutHero.style.setProperty('--about-hero-y', `${distance.toFixed(2)}px`);
+    }
+    function requestAboutPaint() {
+      if (!aboutQueued) {
+        aboutQueued = true;
+        requestAnimationFrame(paintAboutScroll);
+      }
+    }
+    window.addEventListener('scroll', requestAboutPaint, { passive: true });
+    window.addEventListener('resize', requestAboutPaint, { passive: true });
+    window.addEventListener('pageshow', requestAboutPaint);
+    reducedMotion.addEventListener('change', requestAboutPaint);
+    desktop.addEventListener('change', () => { initAboutReveal(); requestAboutPaint(); });
+    requestAboutPaint();
+    return;
+  }
+
   const selector = '.section-header, .home-collections-grid > article, .home-pathway-grid > div, .collection-featured-grid > *, .collection-detail-grid > *, .collection-editorial-copy, #kitchen-grid > *, .intro-grid, .statement-content, .showroom-copy, .journal-grid > article';
   const seen = new WeakSet();
   const observer = new IntersectionObserver(entries => {
