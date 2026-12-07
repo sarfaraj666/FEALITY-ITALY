@@ -157,7 +157,7 @@
 
   if (document.body.classList.contains('about-page')) {
     const aboutTargets = main.querySelectorAll(
-      '.about-manifesto-inner, .about-stat, .brand-details .about-eyebrow, #detail-title, .brand-philosophy, .brand-principle, .about-story-figure, .about-craft-shield, .about-craft-copy, .brand-intro, .brand-card, .about-approach-copy, .brand-approach li, .brand-enquiry-inner'
+      '.about-welcome-media, .about-welcome-copy, .about-trust-pillar, .about-mv-header, .about-mv-card, .about-stat, .about-assurance-item, .brand-intro, .brand-card, .brand-enquiry-inner'
     );
     const aboutObserver = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -181,7 +181,7 @@
           aboutObserver.observe(el);
         }
       });
-      main.querySelectorAll('.about-story-figure, .brand-photo').forEach(el => {
+      main.querySelectorAll('.about-welcome-figure, .brand-photo').forEach(el => {
         el.classList.add('image-reveal');
       });
     }

@@ -14,10 +14,10 @@
   <script src="navigation.js?v=9" defer></script>
   <link rel="stylesheet" href="mobile-refinement.css?v=4" />
   <link rel="stylesheet" href="brand-experience.css" />
-  <link rel="stylesheet" href="about-page.css?v=3" />
+  <link rel="stylesheet" href="about-page.css?v=4" />
   <link rel="stylesheet" href="mobile-editorial.css" media="(max-width: 768px)" />
   <link rel="stylesheet" href="collection-motion.css?v=4" />
-  <script src="collection-motion.js?v=7" defer></script>
+  <script src="collection-motion.js?v=8" defer></script>
   <link rel="canonical" href="https://sarfaraj666.github.io/FEALITY-ITALY/about.html" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sarfaraj666.github.io/FEALITY-ITALY/about.html" />
@@ -52,92 +52,147 @@
   </div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <main id="mainContent" class="brand-experience">
+    <!-- 1. Hero Banner (bestkitchenettes page-title style) -->
     <section class="brand-hero" id="top" aria-labelledby="pageTitle">
       <img src="assets/images/kitchen-photos/web/3-960.webp" srcset="assets/images/kitchen-photos/web/3-960.webp 960w, assets/images/kitchen-photos/web/3-1600.webp 1600w, assets/images/kitchen-photos/web/3-1920.webp 1920w" sizes="100vw" width="1932" height="814" alt="An island kitchen framed by wood cabinetry and a view across the lake" fetchpriority="high" />
       <div class="brand-hero-copy">
+        <nav class="about-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>About Us</span>
+        </nav>
         <p class="eyebrow">FEALITY ITALY &bull; SINCE 2010</p>
-        <h1 id="pageTitle">Architecture for Everyday Living</h1>
-        <p>Inspired by the clarity of Italian design houses—where pure 304 stainless steel, measured proportions, and quiet materiality shape enduring living spaces.</p>
-        <a class="brand-button" href="#brand-manifesto">Discover the House <span aria-hidden="true">↓</span></a>
+        <h1 id="pageTitle">About Us</h1>
+        <p>Your Gateway to Italian Home Elegance—bespoke kitchens, wardrobes, vanities, and balcony systems forged in pure 304 stainless steel.</p>
+        <a class="brand-button" href="#welcome-story">Explore Our Story <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
-    <section class="about-manifesto-band" id="brand-manifesto" aria-label="Brand Manifesto and Heritage">
-      <div class="about-manifesto-inner">
-        <p class="about-eyebrow about-eyebrow--gold">THE HOUSE PHILOSOPHY</p>
-        <blockquote class="about-manifesto-quote">“True architectural luxury lies in what endures—unifying sculptural restraint, bespoke utility, and the permanence of pure stainless steel.”</blockquote>
-      </div>
-      <div class="about-stats-grid" aria-label="FEALITY ITALY Highlights">
-        <div class="about-stat">
-          <span class="about-stat-value">2010</span>
-          <span class="about-stat-label">Established Heritage</span>
-        </div>
-        <div class="about-stat">
-          <span class="about-stat-value">AISI 304</span>
-          <span class="about-stat-label">Food-Grade Steel Core</span>
-        </div>
-        <div class="about-stat">
-          <span class="about-stat-value">Lifetime</span>
-          <span class="about-stat-label">Structural Warranty</span>
-        </div>
-        <div class="about-stat">
-          <span class="about-stat-value">04</span>
-          <span class="about-stat-label">Architectural Systems</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="brand-section brand-details" id="brand-story" aria-labelledby="detail-title">
-      <div class="about-editorial-split">
-        <div class="about-sticky-col">
-          <p class="about-eyebrow">01 / DESIGN CULTURE</p>
-          <h2 id="detail-title">Every Detail Matters</h2>
-          <p class="brand-philosophy">A kitchen island anchors conversation. A bespoke wardrobe brings calm to daily rituals. A floating vanity turns routine into stillness. Across every room, we treat cabinetry not as furniture, but as living architecture.</p>
-          <div class="brand-principles">
-            <div class="brand-principle"><span class="principle-index">01</span><h3>Thoughtful Proportions</h3><p>Balanced lines and architectural rhythms designed to breathe with natural light.</p></div>
-            <div class="brand-principle"><span class="principle-index">02</span><h3>Tactile Materiality</h3><p>Brushed metals, fluted glass, and honed stone textures curated for quiet permanence.</p></div>
-            <div class="brand-principle"><span class="principle-index">03</span><h3>Ergonomic Precision</h3><p>Silent glide hardware and intelligent internal geometry shaped around everyday movement.</p></div>
-            <div class="brand-principle"><span class="principle-index">04</span><h3>Tailored Composition</h3><p>Modular systems calibrated to your home’s exact dimensions and personal aesthetic.</p></div>
+    <!-- 2. Welcome Section + 3 Core Pillars (Professional / Trusted / Expert) -->
+    <section class="brand-section about-welcome" id="welcome-story" aria-labelledby="welcome-title">
+      <div class="about-welcome-grid">
+        <div class="about-welcome-media">
+          <figure class="about-welcome-figure">
+            <img src="assets/images/kitchen-photos/web/7-960.webp" srcset="assets/images/kitchen-photos/web/7-480.webp 480w, assets/images/kitchen-photos/web/7-960.webp 960w, assets/images/kitchen-photos/web/7-1600.webp 1600w" sizes="(max-width: 768px) 92vw, 44vw" width="1672" height="941" alt="Signature CURVIERA rose-toned island kitchen crafted in SS 304 steel" loading="lazy" decoding="async" />
+          </figure>
+          <div class="about-welcome-badge">
+            <img src="assets/images/ss304-lifetime-warranty-transparent.webp" alt="SS 304 Lifetime Warranty" width="120" height="116" loading="lazy" decoding="async" />
+            <div>
+              <strong>Since 2010</strong>
+              <span>AISI 304 Stainless Steel</span>
+            </div>
           </div>
         </div>
-        <div class="about-gallery-col">
-          <figure class="about-story-figure">
-            <img src="assets/images/kitchen-photos/web/7-960.webp" srcset="assets/images/kitchen-photos/web/7-480.webp 480w, assets/images/kitchen-photos/web/7-960.webp 960w, assets/images/kitchen-photos/web/7-1600.webp 1600w" sizes="(max-width: 768px) 92vw, 44vw" width="1672" height="941" alt="Signature CURVIERA rose-toned island kitchen crafted in SS 304 steel" loading="lazy" decoding="async" />
-            <figcaption>CURVIERA — Sculptural stainless steel island with monolithic stone counter</figcaption>
-          </figure>
-          <figure class="about-story-figure about-story-figure--secondary">
-            <img src="assets/images/kitchen-photos/web/15-960.webp" srcset="assets/images/kitchen-photos/web/15-480.webp 480w, assets/images/kitchen-photos/web/15-960.webp 960w, assets/images/kitchen-photos/web/15-1600.webp 1600w" sizes="(max-width: 768px) 92vw, 44vw" width="1672" height="941" alt="Minimalist dark lower cabinetry beside open architectural shelving" loading="lazy" decoding="async" />
-            <figcaption>ARCHITECTURAL JOINERY — Precision-milled cabinetry calibrated to the millimeter</figcaption>
-          </figure>
+        <div class="about-welcome-copy">
+          <p class="about-eyebrow">WELCOME TO FEALITY ITALY</p>
+          <h2 id="welcome-title">Welcome to FEALITY ITALY — Your Gateway to Home Elegance</h2>
+          <p class="about-welcome-lead">At FEALITY ITALY, we believe the heart of a home deserves architectural permanence. Combining authentic Italian design proportions with food-grade 304 stainless steel, we craft bespoke kitchens, wardrobes, bathroom vanities, and balcony cabinetry that remain untouched by moisture, termites, and time.</p>
+          <div class="about-trust-pillars">
+            <article class="about-trust-pillar">
+              <span class="about-pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.5 5.8 21 7 14 2 9.3 9 8.5 12 2Z"/></svg></span>
+              <div>
+                <h3>We are Professional</h3>
+                <p>Dedicated CAD planning, transparent timelines, and disciplined site execution on every residence.</p>
+              </div>
+            </article>
+            <article class="about-trust-pillar">
+              <span class="about-pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6.5v5.5c0 5 3.4 9.5 8 10.5 4.6-1 8-5.5 8-10.5V6.5L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <div>
+                <h3>We are Trusted</h3>
+                <p>Craftsmanship legacy since 2010, backed by food-grade SS 304 engineering and a Lifetime Warranty.</p>
+              </div>
+            </article>
+            <article class="about-trust-pillar">
+              <span class="about-pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></span>
+              <div>
+                <h3>We are Expert</h3>
+                <p>Millimeter-precise CNC laser fabrication paired with silent-glide European hardware and bespoke finishes.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="about-craft-banner" aria-labelledby="craft-title">
-      <div class="about-craft-grid">
-        <div class="about-craft-shield">
-          <img src="assets/images/ss304-lifetime-warranty-transparent.webp" alt="FEALITY ITALY SS 304 Lifetime Warranty Shield" width="528" height="512" loading="lazy" decoding="async" />
+    <!-- 3. Our Mission, Our Vision & Brand Promise (3-Column Luxury Cards) -->
+    <section class="brand-section about-mv-section" aria-labelledby="mv-title">
+      <div class="about-mv-header">
+        <p class="about-eyebrow">PURPOSE &amp; VALUES</p>
+        <h2 id="mv-title">Driven by Craftsmanship, Built for Generations</h2>
+      </div>
+      <div class="about-mv-grid">
+        <article class="about-mv-card">
+          <span class="about-mv-index">01</span>
+          <h3>Our Mission</h3>
+          <p>To transform everyday living spaces with hygienic, termite-proof, and moisture-immune 304 stainless steel cabinetry that unites Italian elegance with lifelong functionality.</p>
+        </article>
+        <article class="about-mv-card">
+          <span class="about-mv-index">02</span>
+          <h3>Our Vision</h3>
+          <p>To lead the shift from perishable timber interiors toward sustainable, zero-compromise architectural steel—setting the benchmark for luxury modular living across India.</p>
+        </article>
+        <article class="about-mv-card">
+          <span class="about-mv-index">03</span>
+          <h3>Brand Promise</h3>
+          <p>Every FEALITY ITALY creation carries our pledge of authentic material honesty, tailored proportions, seamless installation, and a genuine Lifetime Structural Warranty.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Fact Counter Milestones + 3 Key Value Assurances (Dark Contrast Band) -->
+    <section class="about-fact-section" aria-label="FEALITY ITALY Milestones and Assurances">
+      <div class="about-fact-inner">
+        <div class="about-stats-grid">
+          <div class="about-stat">
+            <span class="about-stat-value">2010</span>
+            <span class="about-stat-label">Year of Establishment</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-value">100%</span>
+            <span class="about-stat-label">Food-Grade SS 304</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-value">04</span>
+            <span class="about-stat-label">Signature Collections</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-value">Lifetime</span>
+            <span class="about-stat-label">Structural Warranty</span>
+          </div>
         </div>
-        <div class="about-craft-copy">
-          <p class="about-eyebrow about-eyebrow--gold">02 / MATERIAL PERMANENCE</p>
-          <h2 id="craft-title">Forged in Pure 304 Stainless Steel</h2>
-          <p>Where conventional timber cabinetry eventually yields to humidity, heat, and pests, every FEALITY ITALY module is engineered around food-grade AISI 304 Stainless Steel. Non-porous, zero chemical off-gassing, and structurally immutable—backed by our Lifetime Warranty.</p>
-          <dl class="about-craft-specs">
-            <div><dt>CORE ALLOY</dt><dd>Food-Grade AISI 304</dd></div>
-            <div><dt>PROTECTION</dt><dd>100% Termite &amp; Moisture Proof</dd></div>
-            <div><dt>FABRICATION</dt><dd>CNC Laser Precision</dd></div>
-          </dl>
+
+        <div class="about-assurances-grid">
+          <article class="about-assurance-item">
+            <span class="about-assurance-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5.5v6c0 5.2 3.4 9.8 8 11 4.6-1.2 8-5.8 8-11v-6L12 2Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div>
+              <h3>Lifetime Warranty</h3>
+              <p>Complete structural peace of mind on our rust-free, termite-proof AISI 304 stainless steel core.</p>
+            </div>
+          </article>
+          <article class="about-assurance-item">
+            <span class="about-assurance-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></span>
+            <div>
+              <h3>Free Expert Consultation</h3>
+              <p>One-on-one spatial guidance, finish curation, and bespoke layout planning with our specialists.</p>
+            </div>
+          </article>
+          <article class="about-assurance-item">
+            <span class="about-assurance-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div>
+              <h3>On-Time Delivery</h3>
+              <p>Precision factory fabrication and scheduled installation respecting your home timeline.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
+    <!-- 5. 4 Signature Collections Showcase -->
     <section class="brand-section brand-collections" id="design-experience" aria-labelledby="experience-title">
       <div class="brand-intro">
         <div>
-          <p class="about-eyebrow">03 / TOTAL LIVING SYSTEMS</p>
+          <p class="about-eyebrow">OUR COLLECTIONS</p>
           <h2 id="experience-title">Explore Four Architectural Collections</h2>
         </div>
-        <p>A continuous design language extending seamlessly across kitchens, dressing rooms, bathroom sanctuaries, and outdoor balcony cabinetry.</p>
+        <p>A unified Italian-inspired design language extending seamlessly across kitchens, wardrobes, bathroom vanities, and balcony cabinetry.</p>
       </div>
       <div class="brand-cards">
         <a href="kitchen.html" class="brand-card" aria-labelledby="card-kitchen">
@@ -163,28 +218,14 @@
       </div>
     </section>
 
-    <section class="brand-section brand-approach" aria-labelledby="approach-title">
-      <div class="about-approach-copy">
-        <p class="about-eyebrow">04 / BESPOKE PROCESS</p>
-        <h2 id="approach-title">From Inspiration to Architecture</h2>
-        <p>Every residence begins with a dialogue. Explore our systems, experience our material samples, and collaborate with our design team from concept to final installation.</p>
-        <a class="text-link" href="contact.html">Schedule a Consultation</a>
-      </div>
-      <ol>
-        <li>Explore the Collections</li>
-        <li>Select Finishes &amp; Proportions</li>
-        <li>Site Assessment &amp; CAD Detailing</li>
-        <li>Precision Fabrication &amp; Handover</li>
-      </ol>
-    </section>
-
+    <!-- 6. Consultation CTA -->
     <section class="brand-section brand-enquiry" aria-labelledby="enquiry-title">
       <div class="brand-enquiry-inner">
         <p class="about-eyebrow">PRIVATE CONSULTATION</p>
         <h2 id="enquiry-title">Let's Shape Your Space</h2>
-        <p>Speak with our interior specialists to explore custom kitchens, wardrobes, vanities, or balcony cabinetry tailored to your project.</p>
+        <p>Speak with our interior specialists to explore custom kitchens, wardrobes, vanities, or balcony cabinetry tailored to your home.</p>
         <div class="about-enquiry-actions">
-          <a class="about-arch-btn about-arch-btn--dark" href="contact.html">Start Your Project <span aria-hidden="true">→</span></a>
+          <a class="about-arch-btn about-arch-btn--dark" href="contact.html">Get a Quote <span aria-hidden="true">→</span></a>
           <a class="about-arch-btn about-arch-btn--outline" href="tel:+919522251777">Call 9522251777</a>
         </div>
         <p class="brand-enquiry-status"><a href="terms-policies.html">Terms &amp; Policies</a></p>
