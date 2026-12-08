@@ -953,7 +953,7 @@ p {
 }
 .home-footer-art { display: block; background: var(--paper); }
 .home-footer-art img { display: block; width: 100%; height: auto; margin-inline: auto; }
-.home-footer-art--desktop img { height: clamp(125px, 8vw, 160px); object-fit: cover; object-position: center; }
+.home-footer-art--desktop img { height: auto; object-fit: contain; object-position: center; }
 .home-footer-art--mobile { display: none; }
 @media (max-width: 600px) {
   .home-footer-art--mobile { display: grid; align-items: center; background: #fff; padding-block: 14px; }
