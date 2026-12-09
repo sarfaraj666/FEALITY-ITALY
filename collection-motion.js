@@ -157,7 +157,7 @@
 
   if (document.body.classList.contains('about-page')) {
     const aboutTargets = main.querySelectorAll(
-      '.about-welcome-media, .about-welcome-copy, .about-trust-pillar, .about-mv-header, .about-mv-card, .about-stat, .about-assurance-item, .brand-intro, .brand-card, .brand-enquiry-inner'
+      '.about-welcome-media, .about-welcome-copy, .about-trust-pillar, .about-mv-header, .about-mv-card, .about-stat, .about-assurance-item, .brand-intro, .brand-photo, .brand-enquiry-inner'
     );
     const aboutObserver = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -199,17 +199,48 @@
     window.addEventListener('pageshow', event => { if (event.persisted) revealAllAbout(); });
 
     const aboutHero = main.querySelector('.brand-hero');
+    const stackCards = [...main.querySelectorAll('[data-stack-card]')];
     let aboutQueued = false;
     function paintAboutScroll() {
       aboutQueued = false;
       if (reducedMotion.matches || !aboutHero) {
         if (aboutHero) aboutHero.style.removeProperty('--about-hero-y');
+        stackCards.forEach(item => {
+          const card = item.querySelector('.brand-card');
+          if (card) {
+            card.style.removeProperty('transform');
+            card.style.removeProperty('opacity');
+          }
+        });
         return;
       }
       const rect = aboutHero.getBoundingClientRect();
       const progress = Math.min(1, Math.max(0, -rect.top / rect.height));
       const distance = Math.min(44, rect.height * 0.055) * progress;
       aboutHero.style.setProperty('--about-hero-y', `${distance.toFixed(2)}px`);
+
+      const isMobile = window.innerWidth <= 768;
+      const stickyTop = isMobile ? 76 : window.innerWidth <= 1024 ? 82 : 94;
+      const stackHeight = isMobile
+        ? Math.min(window.innerHeight * 0.70, 600)
+        : Math.min(window.innerHeight * 0.78, 710);
+      stackCards.forEach((item, index) => {
+        const card = item.querySelector('.brand-card');
+        if (!card) return;
+        const next = stackCards[index + 1];
+        if (!next) {
+          card.style.removeProperty('transform');
+          card.style.removeProperty('opacity');
+          return;
+        }
+        const nextTop = next.getBoundingClientRect().top;
+        const progress = Math.min(1, Math.max(0, (stickyTop + stackHeight - nextTop) / stackHeight));
+        const scale = 1 - progress * 0.035;
+        const lift = progress * -14;
+        const tilt = progress * -1.25;
+        card.style.transform = `perspective(1400px) translate3d(0, ${lift.toFixed(2)}px, 0) rotateX(${tilt.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+        card.style.opacity = String(1 - progress * 0.12);
+      });
     }
     function requestAboutPaint() {
       if (!aboutQueued) {
