@@ -214,7 +214,7 @@ body.about-page .about-welcome-badge {
 }
 
 body.about-page .about-welcome-badge img {
-  width: 44px;
+  width: 104px;
   height: auto;
   display: block;
   object-fit: contain;
@@ -657,6 +657,7 @@ body.about-page .brand-enquiry a {
     margin: -28px 14px 0 auto;
     padding: 12px 16px;
   }
+  body.about-page .about-welcome-badge img { width: 82px; }
   body.about-page .about-welcome-copy h2,
   body.about-page .about-mv-header h2,
   body.about-page #design-experience .brand-intro h2,
