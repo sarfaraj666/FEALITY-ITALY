@@ -576,3 +576,23 @@
   }
 }
 
+.ios-safari .home-page .home-process-layout {
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 12px;
+  overscroll-behavior-x: none;
+}
+.ios-safari .home-page .home-process-steps {
+  display: contents;
+  width: auto;
+  flex: 0 0 auto;
+}
+.ios-safari .home-page .home-process-intro,
+.ios-safari .home-page .home-process-steps > li {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.ios-safari .home-page .home-process-steps > li:last-child {
+  scroll-snap-align: end;
+  scroll-snap-stop: always;
+}
+

@@ -6,6 +6,9 @@
   const desktop = window.matchMedia('(min-width: 901px)');
   const mobile = window.matchMedia('(max-width: 768px)');
   const isHomePage = document.body.classList.contains('home-page');
+  const isIPhoneSafari = /iPhone|iPod/.test(navigator.userAgent) && /Safari/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
+
+  if (isHomePage && isIPhoneSafari) document.documentElement.classList.add('ios-safari');
 
   if (isHomePage) {
     const homeTargets = main.querySelectorAll(
